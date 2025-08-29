@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishu Kandel - Full Stack Developer</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #24292e;
+            --secondary-color: #0366d6;
+            --accent-color: #28a745;
+            --light-bg: #f6f8fa;
+            --dark-color: #24292e;
+            --light-color: #f8f9fa;
+            --border-color: #e1e4e8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #fff;
+            scroll-behavior: smooth;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 8px;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+        }
+        
+        .navbar-toggler {
+            border: none;
+            color: white !important;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to bottom, var(--primary-color), #2d333b);
+            color: white;
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .quote-container {
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        /* Welcome Message */
+        .welcome-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), #2d333b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            color: white;
+            transition: all 0.5s ease;
+        }
+        
+        .welcome-content {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 1s ease;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        .welcome-message.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--primary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about-content {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            height: 100%;
+        }
+        
+        .about-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid var(--secondary-color);
+            margin-left: 20px;
+        }
+        
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            left: -39px;
+            top: 5px;
+        }
+        
+        .school-logo {
+            height: 50px;
+            margin-right: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+        
+        /* Portfolio Section */
+        .portfolio-filters {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 8px 20px;
+            margin: 0 5px 10px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--dark-color);
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        .portfolio-item {
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            height: 100%;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .portfolio-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .portfolio-info {
+            padding: 20px;
+            background: white;
+        }
+        
+        .portfolio-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-info p {
+            color: #586069;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Tech Logos */
+        .tech-logo {
+            font-size: 2.5rem;
+            margin: 12px;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .tech-logo:hover {
+            transform: translateY(-5px);
+            color: var(--secondary-color);
+        }
+        
+        /* Assignment Tabs */
+        .assignment-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .assignment-tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .assignment-tab.active {
+            border-bottom: 3px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+        
+        .assignment-tab.highlight {
+            background-color: rgba(3, 102, 214, 0.1);
+            animation: pulse 2s infinite;
+        }
+        
+        .assignment-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .assignment-content.active {
+            display: block;
+        }
+        
+        /* Contact Section */
+        .contact-form {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        .contact-form:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-control {
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(3, 102, 214, 0.15);
+        }
+        
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            margin: 5px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            height: 100%;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin: 10px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Page Content */
+        .page-content {
+            display: none;
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        /* Button Styling */
+        .btn-primary {
+            background: var(--secondary-color);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(3, 102, 214, 0.2);
+            background: #0256b5;
+        }
+        
+        .btn-outline-primary {
+            border: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(3, 102, 214, 0.2);
+        }
+        
+        /* Code styling */
+        pre {
+            background: var(--light-bg);
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        code {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 0.9rem;
+            color: #24292e;
+        }
+        
+        /* Progress bars */
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+            background: var(--light-bg);
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background: var(--secondary-color);
+        }
+        
+        /* Web Demo Styles */
+        .demo-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .dark-mode .demo-section {
+            border-color: #444;
+            background-color: rgba(255,255,255,0.05);
+        }
+        
+        .grid-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .validation-message {
+            display: none;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--secondary-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: none;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .dark-mode .highlight {
+            background-color: #664d03;
+            color: #fff;
+        }
+        
+        /* Toast notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .toast {
+            background-color: white;
+            border-left: 4px solid;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            animation: slideInRight 0.3s ease;
+        }
+        
+        .toast.success {
+            border-color: var(--accent-color);
+        }
+        
+        .toast.error {
+            border-color: #dc3545;
+        }
+        
+        .toast.info {
+            border-color: var(--secondary-color);
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 120px 0 60px;
+                text-align: center;
+            }
+            
+            .navbar-nav {
+                background: var(--primary-color);
+                border-radius: 8px;
+                padding: 10px;
+                margin-top: 10px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .assignment-tabs {
+                flex-direction: column;
+            }
+            
+            .assignment-tab {
+                text-align: center;
+                padding: 10px;
+            }
+            
+            .hero-img {
+                width: 180px;
+                height: 180px;
+                margin-top: 30px;
+            }
+            
+            .filter-btn {
+                margin-bottom: 10px;
+            }
+            
+            .toast-container {
+                left: 20px;
+                right: 20px;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        /* Auth Modal */
+        .modal-content {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-color);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--light-bg);
+            color: var(--dark-color);
+        }
+        
+        .auth-tab.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .auth-form {
+            padding: 25px;
+        }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .badge-primary {
+            background: rgba(3, 102, 214, 0.15);
+            color: var(--secondary-color);
+        }
+        
+        .badge-secondary {
+            background: rgba(108, 117, 125, 0.15);
+            color: #6c757d;
+        }
+        
+        /* Demo cards */
+        .tech-card {
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Error states */
+        .error {
+            border-color: #dc3545 !important;
+        }
+        
+        .success {
+            border-color: var(--accent-color) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Welcome Message -->
+    <div class="welcome-message" id="welcomeMessage">
+        <div class="welcome-content">
+            <h1 class="display-4 fw-bold">Krishu Kandel</h1>
+            <p class="lead">Full Stack Developer & Computer Science Student</p>
+            <button class="btn btn-light btn-lg mt-3 pulse" id="enterSite">Enter Portfolio <i class="fas fa-arrow-right ms-2"></i></button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" data-page="home"><i class="fab fa-github"></i> Krishu Kandel</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-page="home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="portfolio">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="assignment">Assignments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#authModal"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 hero-content">
+                        <span class="hero-badge"><i class="fas fa-code me-1"></i> Full Stack Developer</span>
+                        <h1 class="display-4 fw-bold">Turning Ideas Into Digital Reality</h1>
+                        <p class="lead">I create beautiful, functional websites and applications with a focus on user experience and clean code.</p>
+                        <p>Currently pursuing BSc. Hons Computer Science at University of Sunderland.</p>
+                        
+                        <div class="quote-container">
+                            <p class="mb-0"><i class="fas fa-quote-left me-2"></i>First, solve the problem. Then, write the code.<i class="fas fa-quote-right ms-2"></i></p>
+                            <small>- John Johnson</small>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="#" class="btn btn-primary btn-lg me-2" data-page="portfolio"><i class="fas fa-laptop-code me-2"></i>View My Work</a>
+                            <a href="#" class="btn btn-outline-light btn-lg" data-page="contact"><i class="fas fa-envelope me-2"></i>Contact Me</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <img src="WhatsApp Image 2025-08-29 at 13.49.03_99c747b3.jpg" alt="Krishu Kandel" class="hero-img" border-radius="100px" >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Preview Section -->
+        <section id="about-preview" class="bg-light">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="about-content">
+                            <h3>Quick Introduction</h3>
+                            <p>I'm Krishu Kandel, a passionate and motivated BSc (Hons) Computer Science student at the University of Sunderland. With strong skills in HTML, CSS, JavaScript, Bootstrap, and Python, I enjoy developing robust web applications, interactive dashboards, and AI-driven solutions.</p>
+                            <div class="row mt-4">
+                                <div class="col-sm-6">
+                                    <p><strong>Name:</strong> Krishu Kandel</p>
+                                    <p><strong>Email:</strong> krishukandel47@gmail.com</p>
+                                    <p><strong>Location:</strong> Bharatpur-10, Chitwan, Nepal</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p><strong>Degree:</strong> BSc. Hons Computer Science</p>
+                                    <p><strong>Status:</strong> Student</p>
+                                    <p><strong>Experience:</strong> 1+ years</p>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-primary mt-3" data-page="about"><i class="fas fa-user me-2"></i>View Full About</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mt-5 mt-lg-0">
+                        <div class="about-content">
+                            <h3>Technical Skills</h3>
+                            <div class="text-center">
+                                <i class="fab fa-html5 tech-logo" title="HTML5"></i>
+                                <i class="fab fa-css3-alt tech-logo" title="CSS3"></i>
+                                <i class="fab fa-js tech-logo" title="JavaScript"></i>
+                                <i class="fab fa-bootstrap tech-logo" title="Bootstrap"></i>
+                                <i class="fab fa-react tech-logo" title="React"></i>
+                                <i class="fab fa-node-js tech-logo" title="Node.js"></i>
+                                <i class="fab fa-python tech-logo" title="Python"></i>
+                                <i class="fas fa-database tech-logo" title="Database"></i>
+                            </div>
+                            <p class="mt-3 text-center">I'm constantly learning and expanding my skill set to stay up-to-date with the latest technologies.</p>
+                            <div class="text-center mt-3">
+                                <span class="badge badge-primary">Web Development</span>
+                                <span class="badge badge-primary">Frontend</span>
+                                <span class="badge badge-primary">Backend</span>
+                                <span class="badge badge-secondary">AI & ML</span>
+                                <span class="badge badge-secondary">Databases</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Preview Section -->
+        <section id="portfolio-preview">
+            <div class="container">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="row">
+                    <!-- Project 1 -->
+                    <div class="col-md-4 portfolio-item" data-category="web">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80" alt="University Grading System" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h4>University Grading System</h4>
+                            <p>A C# application for managing student academic records, calculating grades, and generating transcripts with clean OOP principles.</p>
+                            <div class="mt-3">
+                                <span class="badge badge-primary">C#</span>
+                                <span class="badge badge-primary">OOP</span>
+                                <span class="badge badge-primary">Desktop App</span>
+                            </div>
+                            <a href="https://github.com/krishu0402/University_Grading_System.git" class="btn btn-sm btn-primary mt-3" target="_blank">
+                                <i class="fab fa-github me-1"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="col-md-4 portfolio-item" data-category="desktop">
+                        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1764&q=80" alt="Speech Recognition Assistant" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h4>Speech Recognition Assistant</h4>
+                            <p>A Python-based voice-controlled assistant with speech recognition, weather updates, time zone info, and student help desk features.</p>
+                            <div class="mt-3">
+                                <span class="badge badge-primary">Python</span>
+                                <span class="badge badge-primary">AI</span>
+                                <span class="badge badge-primary">Voice Control</span>
+                            </div>
+                            <a href="https://github.com/krishu0402/Speech_Recognition_Assistant.git" class="btn btn-sm btn-primary mt-3" target="_blank">
+                                <i class="fab fa-github me-1"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3 -->
+                    <div class="col-md-4 portfolio-item" data-category="assignment">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1764&q=80" alt="Full Stack Development Assignment" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h4>Full Stack Development</h4>
+                            <p>Comprehensive assignment covering HTML, CSS, Bootstrap, and JavaScript for modern web development.</p>
+                            <div class="mt-3">
+                                <span class="badge badge-primary">HTML/CSS</span>
+                                <span class="badge badge-primary">JavaScript</span>
+                                <span class="badge badge-primary">Bootstrap</span>
+                            </div>
+                            <a href="#" class="btn btn-sm btn-primary mt-3" data-page="assignment" data-assignment-tab="full-project">
+                                <i class="fas fa-book me-1"></i> View Assignment
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="#" class="btn btn-primary" data-page="portfolio"><i class="fas fa-folder-open me-2"></i>View All Projects</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page-content">
+        <section class="bg-light" style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="about-content">
+                            <h3>Personal Details</h3>
+                            <p>👋 Hi, I'm Krishu Kandel, a passionate and motivated BSc (Hons) Computer Science student at the University of Sunderland. I enjoy solving problems through technology and turning ideas into impactful digital solutions.</p>
+                            <p>🎓 My academic journey has allowed me to work on exciting projects such as AI in healthcare for disease prediction, car rental management systems, and modern responsive web portfolios.</p>
+                            <p>💻 <strong>My Core Skills:</strong></p>
+                            <ul>
+                                <li>Web Development: HTML, CSS, JavaScript, Bootstrap</li>
+                                <li>Programming: Python, Java, C#</li>
+                                <li>Tools & Technologies: Git, Figma, AI-powered development tools</li>
+                            </ul>
+                            <p>🚀 <strong>My Career Goal:</strong> To grow as a software developer and AI researcher, contributing to innovative solutions that make technology more efficient, accessible, and human-centered.</p>
+                            <p>🌱 Outside academics, I'm passionate about exploring AI trends, creating content, and continuously learning to stay ahead in the tech world.</p>
+                            <p>📩 Feel free to explore my portfolio and connect with me for collaborations, internships, or research opportunities.</p>
+                            <!-- Personal Skills Added -->
+                            <h3 class="mt-4">Personal Skills</h3>
+                            <ul>
+                                <li>Problem Solving</li>
+                                <li>Critical Thinking</li>
+                                <li>Team Collaboration</li>
+                                <li>Adaptability</li>
+                                <li>Communication</li>
+                                <li>Project Management</li>
+                                <li>Creativity</li>
+                                <li>Time Management</li>
+                                <li>Leadership</li>
+                                <li>Continuous Learning</li>
+                               </ul>
+                                  
+                            <div class="row mt-4">
+                                <div class="col-sm-6">
+                                    <p><strong>Name:</strong> Krishu Kandel</p>
+                                    <p><strong>Email:</strong> krishukandel47@gmail.com</p>
+                                    <p><strong>Location:</strong> Nepal</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p><strong>Degree:</strong> BSc. Hons Computer Science</p>
+                                    <p><strong>College:</strong>ISMT(International School of Management and Technology)</p>
+                                    <img src="ismt.jpeg" alt="ISMT College" class="school-logo">
+                                    <p><strong>Status:</strong> Student</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mt-5 mt-lg-0">
+                        <div class="about-content">
+                            <h3>Education & Achievements</h3>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <h5>BSc. Hons Computer Science</h5>
+                                    <p class="text-muted">University of Sunderland (ISMT College) </p>
+                                    <p><strong>Address:</strong>Baratpur-12, Chitwan</p>
+                                    <p><strong>Relevant coursework:</strong> Web Development, Artificial Intelligence, Software Engineering, Database Systems</p>
+                                    <p><strong>Key projects:</strong> Car Rental Management System, AI in Healthcare (disease prediction), Personal Portfolio Website</p>
+                                    <p>Currently pursuing my bachelor's degree in Computer Science</p>
+                                    <img src="Sunderland.png" alt="University of Sunderland" class="school-logo">
+                                </div>
+                                <div class="timeline-item">
+                                    <h5>High School / +2</h5>
+                                    <p class="text-muted">Narayani Model Secondary School, 2022-2024</p>
+                                    <p><strong>Address:</strong>Baratpur-10, Chitwan</p>
+                                    <p><strong>Focus:</strong> Science (Mathematics Stream)</p>
+                                    <p><strong>Achievements:</strong> Strong foundation in mathematics and problem-solving</p>
+                                    <p>Completed higher secondary education with focus on science</p>
+                                    <img src="narayani_model.png" alt="Narayani Model Secondary School" class="school-logo">
+                                </div>
+                                <div class="timeline-item">
+                                    <h5>Class 10</h5>
+                                    <p class="text-muted">Shree Shiva Secondary School,2022</p>
+                                    <p><strong>Address:</strong> Kawasoti-02,Nawalpur</p>
+                                    <p><strong>Achievements:</strong> Top 5% of class, strong academic performance</p>                                    
+                                    <p>Completed secondary education with excellent grades</p>
+                                    <img src="shiva.png" alt="Shree Shiva Secondary School" class="school-logo">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tech Stack Section -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="about-content">
+                            <h3 class="text-center mb-4">Technical Skills</h3>
+                            <div class="text-center">
+                                <i class="fab fa-html5 tech-logo" title="HTML5"></i>
+                                <i class="fab fa-css3-alt tech-logo" title="CSS3"></i>
+                                <i class="fab fa-js tech-logo" title="JavaScript"></i>
+                                <i class="fab fa-bootstrap tech-logo" title="Bootstrap"></i>
+                                <i class="fab fa-react tech-logo" title="React"></i>
+                                <i class="fab fa-node-js tech-logo" title="Node.js"></i>
+                                <i class="fab fa-python tech-logo" title="Python"></i>
+                                <i class="fas fa-database tech-logo" title="Database"></i>
+                                <i class="fab fa-git-alt tech-logo" title="Git"></i>
+                                <i class="fab fa-java tech-logo" title="Java"></i>
+                            </div>
+                            <div class="text-center mt-4">
+                                <span class="badge badge-primary">Web Development</span>
+                                <span class="badge badge-primary">Frontend</span>
+                                <span class="badge badge-primary">Backend</span>
+                                <span class="badge badge-primary">Databases</span>
+                                <span class="badge badge-secondary">AI & ML</span>
+                                <span class="badge badge-secondary">Desktop Applications</span>
+                                <span class="badge badge-secondary">Version Control</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Portfolio Page -->
+    <div id="portfolio-page" class="page-content">
+        <section style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">My Portfolio</h2>
+                
+                <!-- Portfolio Filters -->
+                <div class="portfolio-filters">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="web">Web Development</button>
+                    <button class="filter-btn" data-filter="desktop">Desktop Applications</button>
+                    <button class="filter-btn" data-filter="ai">AI & ML</button>
+                    <button class="filter-btn" data-filter="assignment">Assignments</button>
+                </div>
+                
+                <!-- Portfolio Items -->
+                <div class="row" id="portfolio-container">
+                    <!-- Project 1 -->
+                    <div class="col-md-4 portfolio-item" data-category="desktop">
+                        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1764&q=80" alt="Speech Recognition Assistant" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h4>Speech Recognition Assistant</h4>
+                            <p>A Python-based voice-controlled assistant with speech recognition, weather updates, time zone info, and student help desk features.</p>
+                            <div class="mt-3">
+                                <span class="badge badge-primary">Python</span>
+                                <span class="badge badge-primary">AI</span>
+                                <span class="badge badge-primary">Voice Control</span>
+                            </div>
+                            <a href="https://github.com/krishu0402/Speech_Recognition_Assistant.git" class="btn btn-sm btn-primary mt-3" target="_blank">
+                                <i class="fab fa-github me-1"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="col-md-4 portfolio-item" data-category="desktop">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Car Rental System" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h4>WeAreCars - Car Rental System</h4>
+                            <p>A C# Windows Forms application for managing car rentals with a modern UI and clean, extensible backend using OOP principles.</p>
+                            <div class="mt-3">
+                                <span class="badge badge-primary">C#</span>
+                                <span class="badge badge-primary">.NET</span>
+                                <span class="badge badge-primary">OOP</span>
+                            </div>
+                            <a href="https://github.com/krishu0402/We_Are_Cars.git" class="btn btn-sm btn-primary mt-3" target="_blank">
+                                <i class="fab fa-github me-1"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3 -->
+                    <div class="col-md-4 portfolio-item" data-category="web">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80" alt="University Grading System" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h4>University Grading System</h4>
+                            <p>A C# application for managing student academic records, calculating grades, and generating transcripts with clean OOP principles.</p>
+                            <div class="mt-3">
+                                <span class="badge badge-primary">C#</span>
+                                <span class="badge badge-primary">OOP</span>
+                                <span class="badge badge-primary">Desktop App</span>
+                            </div>
+                            <a href="https://github.com/krishu0402/University_Grading_System.git" class="btn btn-sm btn-primary mt-3" target="_blank">
+                                <i class="fab fa-github me-1"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Assignment 1 -->
+                    <div class="col-md-4 portfolio-item" data-category="assignment">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1764&q=80" alt="Full Stack Development Assignment" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h4>Full Stack Development</h4>
+                            <p>Comprehensive assignment covering Full stack development, HTML, CSS, Bootstrap, and JavaScript for modern web development.</p>
+                            <div class="mt-3">
+                                <span class="badge badge-primary">HTML/CSS</span>
+                                <span class="badge badge-primary">JavaScript</span>
+                                <span class="badge badge-primary">Bootstrap</span>
+                            </div>
+                            <a href="#" class="btn btn-sm btn-primary mt-3" data-page="assignment" data-assignment-tab="full-project">
+                                <i class="fas fa-book me-1"></i> View Assignment
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Assignment 2 -->
+                    <div class="col-md-4 portfolio-item" data-category="assignment">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Introduction to Programming" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h4>Introduction to Programming</h4>
+                            <p>Basic programming concepts and algorithms covering fundamental programming principles.</p>
+                            <div class="mt-3">
+                                <span class="badge badge-primary">Programming</span>
+                                <span class="badge badge-primary">Algorithms</span>
+                                <span class="badge badge-primary">Basics</span>
+                            </div>
+                            <a href="#" class="btn btn-sm btn-primary mt-3" onclick="showToast('File download would be implemented with a backend system.', 'info')">
+                                <i class="fas fa-download me-1"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Assignment 3 -->
+                    <div class="col-md-4 portfolio-item" data-category="assignment">
+                        <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Emerging Technology" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h4>Emerging Technology</h4>
+                            <p>Digital Twins and their applications in modern technology and industry.</p>
+                            <div class="mt-3">
+                                <span class="badge badge-primary">Digital Twins</span>
+                                <span class="badge badge-primary">Emerging Tech</span>
+                                <span class="badge badge-primary">Research</span>
+                            </div>
+                            <a href="#" class="btn btn-sm btn-primary mt-3" onclick="showToast('File download would be implemented with a backend system.', 'info')">
+                                <i class="fas fa-download me-1"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Assignment Page -->
+    <div id="assignment-page" class="page-content">
+        <section style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">Full Stack Development Assignment</h2>
+                
+                <!-- Assignment Tabs -->
+                <div class="assignment-tabs">
+                    <div class="assignment-tab active" data-tab="overview">Overview</div>
+                    <div class="assignment-tab" data-tab="full-stack">Full Stack Development</div>
+                    <div class="assignment-tab" data-tab="html">HTML</div>
+                    <div class="assignment-tab" data-tab="css">CSS</div>
+                    <div class="assignment-tab" data-tab="javascript">JavaScript</div>
+                    <div class="assignment-tab" data-tab="bootstrap">Bootstrap</div>
+                    <div class="assignment-tab" data-tab="full-project">Full Project</div>
+                </div>
+                
+                <!-- Overview Content -->
+                <div class="assignment-content active" id="overview-content">
+                    <div class="about-content">
+                        <h3>Overview</h3>
+                        <p>This comprehensive assignment covers the essential technologies for modern web development, including HTML, CSS, JavaScript, and Bootstrap. It provides a hands-on approach to building responsive and interactive web applications.</p>
+                        <p>The assignment is structured into several main sections, each focusing on a specific technology:</p>
+                        <ul>
+                            <li><strong>HTML:</strong> Understanding the structure and semantics of web pages using HTML5.</li>
+                            <li><strong>CSS:</strong> Styling web pages with CSS3, including layout techniques like Flexbox and Grid.</li>
+                            <li><strong>JavaScript:</strong> Adding interactivity to web pages using vanilla JavaScript.</li>
+                            <li><strong>Bootstrap:</strong> Utilizing the Bootstrap framework for responsive design and pre-built components.</li>
+                            <li><strong>Full Project:</strong> Integrating all the technologies to create a complete web application.</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary mt-3" onclick="showToast('File download would be implemented with a backend system.', 'info')"><i class="fas fa-download me-2"></i>Download Full Assignment</a>
+                    </div>
+                </div>
+                
+                <!-- Full Stack Development Content -->
+                <div class="assignment-content" id="full-stack-content">
+                    <div class="about-content">
+                        <h3>Full Stack Development</h3>
+                        <p>Full-stack development is the practice of working with all layers of web application development, including both front-end/client-side and back-end/server-side technologies as well as databases, server setup and implementation systems.</p>
+                        
+                        <h4 class="mt-4">Types of Stack Layers in Full Stack Development:</h4>
+                        <ol>
+                            <li>
+                                <strong>Presentation Layer (Front-end/Client-side):</strong>
+                                <br>
+                                This layer is what clients see and interact with in web browsers (such as Chrome, Firefox) or apps. It uses HTML for layout, CSS for design and JavaScript for dynamic features for user interaction.
+                            </li>
+                            <li>
+                                <strong>Application Layer (Back-end/Server-side):</strong>
+                                <br>
+                                This layer drives application features and operations in the background. It is developed with languages like Node.js, Python (Django/Flask), Java (Spring Boot), C# (ASP.NET), PHP (Laravel), Go or Rust.
+                            </li>
+                            <li>
+                                <strong>Data Layer:</strong>
+                                <br>
+                                This layer functions as backbone for data storage, fetching, and handling it in web applications. This layer includes both SQL (Relational) databases such as MySQL, Oracle database etc. and NoSQL databases like MongoDB.
+                            </li>
+                        </ol>
+                        
+                        <h4 class="mt-4">Popular Stacks Used in Full Stack Development:</h4>
+                        <ul>
+                            <li><strong>MERN Stack:</strong> MongoDB, Express.js, React, Node.js</li>
+                            <li><strong>MEAN Stack:</strong> MongoDB, Express.js, Angular, Node.js</li>
+                            <li><strong>LAMP Stack:</strong> Linux, Apache, MySQL, PHP</li>
+                        </ul>
+                        
+                        <p>A full stack developer has the abilities and knowledge to manage all layers of web development, from the front-end that the users engage with, to the data handling and databases that support the application in the background.</p>
+                    </div>
+                </div>
+                
+                <!-- HTML Content -->
+                <div class="assignment-content" id="html-content">
+                    <div class="about-content">
+                        <h3>HTML Assignment</h3>
+                        <p>This section covers the HTML components of the Full Stack Development assignment. HTML (HyperText Markup Language) is the standard markup language for documents designed to be displayed in a web browser.</p>
+                        <p>Hyper Text Markup Language (HTML) is the core foundation structure of the World Wide Web. It specifies the layout/structure and content of web pages and is supported by every latest browser. The Word Hyper Text indicates text holds links, allowing users to explore across pages, while Markup Language means HTML uses pre-set tags to explain the purpose of various parts of content.</p>
+                        <h4 class="mt-4">Key Concepts Covered:</h4>
+                        <ul>
+                            <li>Semantic HTML5 elements</li>
+                            <li>Forms and input validation</li>
+                            <li>Accessibility best practices</li>
+                            <li>SEO optimization techniques</li>
+                            <li>Responsive image handling</li>
+                        </ul>
+                        
+                        <h4 class="mt-4">Example Code:</h4>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;section&gt;
+            &lt;h2&gt;About Me&lt;/h2&gt;
+            &lt;p&gt;This is a paragraph about me.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2023 My Website&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        
+                        <a href="#" class="btn btn-primary mt-3" onclick="showToast('File download would be implemented with a backend system.', 'info')"><i class="fas fa-download me-2"></i>Download HTML Assignment</a>
+                    </div>
+                    
+                    <!-- HTML Demo Section -->
+                    <div class="demo-section mt-5">
+                        <h3>HTML Demo</h3>
+                        <p>This interactive demonstration showcases HTML features with semantic elements and proper document structure:</p>
+                        
+                        <div class="card tech-card h-100 mb-4" data-tech="html">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">🏗️ HTML</h5>
+                                <p class="card-text">Structure & Content</p>
+                                <small class="text-muted">Semantic markup</small>
+                            </div>
+                        </div>
+                        
+                        <div class="grid-demo" id="htmlLayoutDemo">
+                            <div class="highlight">&lt;header&gt;</div>
+                            <div class="highlight">&lt;nav&gt;</div>
+                            <div class="highlight">&lt;main&gt;</div>
+                            <div class="highlight">&lt;footer&gt;</div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h4>HTML5 Semantic Elements:</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li>&lt;header&gt; - Introductory content</li>
+                                        <li>&lt;nav&gt; - Navigation links</li>
+                                        <li>&lt;main&gt; - Main content</li>
+                                        <li>&lt;section&gt; - Thematic grouping</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li>&lt;article&gt; - Self-contained content</li>
+                                        <li>&lt;aside&gt; - Side content</li>
+                                        <li>&lt;footer&gt; - Footer content</li>
+                                        <li>&lt;figure&gt; - Media content</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CSS Content -->
+                <div class="assignment-content" id="css-content">
+                    <div class="about-content">
+                        <h3>CSS Assignment</h3>
+                        <p>This section covers the CSS components of the Full Stack Development assignment. CSS (Cascading Style Sheets) is used to style and layout web pages.</p>
+                        <p>Cascading Style Sheets(CSS) is a style sheet language applied to manage the look and structure of HTML tags. Whereas HTML provides the framework of a website page, CSS explains how this framework looks — like colors, fonts, spacing and arrangement.
+The word ‘cascading’ represents that style are used in a ranked sequence, where the most specific overrule common ones.</p>
+                        <h4 class="mt-4">Key Concepts Covered:</h4>
+                        <ul>
+                            <li>CSS Box Model</li>
+                            <li>Flexbox and Grid layouts</li>
+                            <li>Responsive design principles</li>
+                            <li>CSS animations and transitions</li>
+                            <li>CSS variables and custom properties</li>
+                        </ul>
+                        
+                        <h4 class="mt-4">Example Code:</h4>
+                        <pre><code>/* CSS Variables */
+:root {
+    --primary-color: #4e54c8;
+    --secondary-color: #8f94fb;
+    --spacing: 8px;
+}
+
+/* Flexbox Example */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing);
+}
+
+.item {
+    flex: 1 1 200px;
+    background-color: var(--primary-color);
+    padding: calc(var(--spacing) * 2);
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+}</code></pre>
+                        
+                        <a href="#" class="btn btn-primary mt-3" onclick="showToast('File download would be implemented with a backend system.', 'info')"><i class="fas fa-download me-2"></i>Download CSS Assignment</a>
+                    </div>
+                    
+                    <!-- CSS Demo Section -->
+                    <div class="demo-section mt-5">
+                        <h3>CSS Demo</h3>
+                        <p>This interactive demonstration showcases CSS features including layout, animations, and responsive design:</p>
+                        
+                        <div class="card tech-card h-100 mb-4" data-tech="css">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">🎨 CSS</h5>
+                                <p class="card-text">Styling & Layout</p>
+                                <small class="text-muted">Responsive design</small>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h4>CSS Layout Demo</h4>
+                            <p>Interactive demonstration of CSS Grid and Flexbox layouts:</p>
+                            <div class="grid-demo" id="cssLayoutDemo">
+                                <div class="highlight">Grid Item 1</div>
+                                <div class="highlight">Grid Item 2</div>
+                                <div class="highlight">Grid Item 3</div>
+                                <div class="highlight">Grid Item 4</div>
+                            </div>
+                            <button class="btn btn-primary btn-sm mt-2" id="toggleCssLayout">Toggle to Flexbox</button>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h4>Live CSS Demonstration:</h4>
+                            <button class="btn btn-outline-primary" id="cssDemo">Click to see CSS Animation</button>
+                            <div class="mt-2">
+                                <div class="bg-primary text-white p-3 rounded" id="animatedBox" style="width: 100px; transition: all 0.5s ease;">
+                                    Animated Box
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- JavaScript Content -->
+                <div class="assignment-content" id="javascript-content">
+                    <div class="about-content">
+                        <h3>JavaScript Assignment</h3>
+                        <p>This section covers the JavaScript components of the Full Stack Development assignment. JavaScript is a programming language that enables interactive web pages.</p>
+                        <p>JavaScript (JS) is a high-level, interpreted programming language applied to develop web pages adaptive and responsive. Whereas HTML provides the layout and CSS provides the design, JavaScript adds actions to websites. JavaScript is supported by all major browsers and may also be applied in the backend systems with Mode.js, resulting in it being one of the essential development languages in modern web creation.</p>
+                        <h4 class="mt-4">Key Concepts Covered:</h4>
+                        <ul>
+                            <li>DOM manipulation</li>
+                            <li>Event handling</li>
+                            <li>Asynchronous JavaScript (Promises, async/await)</li>
+                            <li>ES6+ features (arrow functions, destructuring, etc.)</li>
+                            <li>API integration with Fetch</li>
+                        </ul>
+                        
+                        <h4 class="mt-4">Example Code:</h4>
+                        <pre><code>// DOM Manipulation Example
+const button = document.getElementById('myButton');
+const output = document.getElementById('output');
+
+button.addEventListener('click', () => {
+    output.textContent = 'Button clicked!';
+    fetchData();
+});
+
+// Async/Await Example
+async function fetchData() {
+    try {
+        const response = await fetch('https://api.example.com/data');
+        const data = await response.json();
+        displayData(data);
+    } catch (error) {
+        console.error('Error fetching data:', error);
+    }
+}
+
+function displayData(data) {
+    const list = document.createElement('ul');
+    data.forEach(item => {
+        const listItem = document.createElement('li');
+        listItem.textContent = item.name;
+        list.appendChild(listItem);
+    });
+    output.appendChild(list);
+}</code></pre>
+                        
+                        <a href="#" class="btn btn-primary mt-3" onclick="showToast('File download would be implemented with a backend system.', 'info')"><i class="fas fa-download me-2"></i>Download JavaScript Assignment</a>
+                    </div>
+                    
+                    <!-- JavaScript Demo Section -->
+                    <div class="demo-section mt-5">
+                        <h3>JavaScript Demo</h3>
+                        <p>This interactive demonstration showcases JavaScript features including DOM manipulation, event handling, and form validation:</p>
+                        
+                        <div class="card tech-card h-100 mb-4" data-tech="javascript">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">⚡ JavaScript</h5>
+                                <p class="card-text">Interactivity & Logic</p>
+                                <small class="text-muted">Dynamic behavior</small>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h4>Form Validation Demo</h4>
+                            <form id="jsDemoForm">
+                                <div class="mb-3">
+                                    <input type="email" class="form-control" id="jsEmailInput" placeholder="Enter email">
+                                    <div class="validation-message text-danger" id="jsEmailError">Please enter a valid email</div>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="password" class="form-control" id="jsPasswordInput" placeholder="Password (min 6 chars)">
+                                    <div class="validation-message text-danger" id="jsPasswordError">Password must be at least 6 characters</div>
+                                </div>
+                                <button type="submit" class="btn btn-success">Validate Form</button>
+                            </form>
+                            <div class="loading-spinner" id="jsLoadingSpinner"></div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h4>Interactive JavaScript Demo:</h4>
+                            <button class="btn btn-success" id="jsDemo">Click for JavaScript Action</button>
+                            <p id="jsDemoOutput" class="mt-2 text-muted">JavaScript output will appear here...</p>
+                            
+                            <div class="mt-3">
+                                <input type="text" class="form-control" id="jsTextInput" placeholder="Type something...">
+                                <p class="mt-2">Live typing: <span id="jsLiveOutput" class="fw-bold">...</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bootstrap Content -->
+                <div class="assignment-content" id="bootstrap-content">
+                    <div class="about-content">
+                        <h3>Bootstrap Assignment</h3>
+                        <p>This section covers the Bootstrap components of the Full Stack Development assignment. Bootstrap is a popular CSS framework for developing responsive and mobile-first websites.</p>
+                        <p>Bootstrap is a famous front-end/client-side framework applied for building adaptive and smartphone-oriented webpages. It provides a set of pre-built HTML, CSS, and JavaScript elements such as buttons, navigation bars, modals, grids, and forms.
+Initially built by Twitter developers, Bootstrap has become one of the most broadly applied frameworks in website building because it saves effort and time, ensures consistency, and creates web pages seem professional without demanding sophisticated style skills. </p>
+                        <h4 class="mt-4">Key Concepts Covered:</h4>
+                        <ul>
+                            <li>Bootstrap grid system</li>
+                            <li>Bootstrap components (navbar, cards, modals, etc.)</li>
+                            <li>Bootstrap utilities and helpers</li>
+                            <li>Customizing Bootstrap with SASS</li>
+                            <li>Responsive breakpoints and classes</li>
+                        </ul>
+                        
+                        <h4 class="mt-4">Example Code:</h4>
+                        <pre><code>&lt;div class="container"&gt;
+    &lt;div class="row"&gt;
+        &lt;div class="col-md-6 col-lg-4"&gt;
+            &lt;div class="card"&gt;
+                &lt;img src="image.jpg" class="card-img-top" alt="..."&gt;
+                &lt;div class="card-body"&gt;
+                    &lt;h5 class="card-title"&gt;Card Title&lt;/h5&gt;
+                    &lt;p class="card-text"&gt;Some quick example text.&lt;/p&gt;
+                    &lt;button class="btn btn-primary"&gt;Go somewhere&lt;/a&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-6 col-lg-4"&gt;
+            &lt;div class="card"&gt;
+                &lt;img src="image2.jpg" class="card-img-top" alt="..."&gt;
+                &lt;div class="card-body"&gt;
+                    &lt;h5 class="card-title"&gt;Card Title&lt;/h5&gt;
+                    &lt;p class="card-text"&gt;Some quick example text.&lt;/p&gt;
+                    &lt;button class="btn btn-primary"&gt;Go somewhere&lt;/a&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-12 col-lg-4"&gt;
+            &lt;div class="card"&gt;
+                &lt;img src="image3.jpg" class="card-img-top" alt="..."&gt;
+                &lt;div class="card-body"&gt;
+                    &lt;h5 class="card-title"&gt;Card Title&lt;/h5&gt;
+                    &lt;p class="card-text"&gt;Some quick example text.&lt;/p&gt;
+                    &lt;button class="btn btn-primary"&gt;Go somewhere&lt;/a&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        
+                        <a href="#" class="btn btn-primary mt-3" onclick="showToast('File download would be implemented with a backend system.', 'info')"><i class="fas fa-download me-2"></i>Download Bootstrap Assignment</a>
+                    </div>
+                    
+                    <!-- Bootstrap Demo Section -->
+                    <div class="demo-section mt-5">
+                        <h3>Bootstrap Demo</h3>
+                        <p>This interactive demonstration showcases Bootstrap features including components, grid system, and utilities:</p>
+                        
+                        <div class="card tech-card h-100 mb-4" data-tech="bootstrap">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">🚀 Bootstrap</h5>
+                                <p class="card-text">Framework & Components</p>
+                                <small class="text-muted">Rapid development</small>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h4>Bootstrap Grid Example:</h4>
+                            <div class="row border rounded p-2">
+                                <div class="col-md-4 bg-light border p-3 text-center">Column 1</div>
+                                <div class="col-md-4 bg-light border p-3 text-center">Column 2</div>
+                                <div class="col-md-4 bg-light border p-3 text-center">Column 3</div>
+                            </div>
+                            <p class="mt-2 text-muted">This demonstrates Bootstrap's responsive 12-column grid system.</p>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h4>Bootstrap Components Demo:</h4>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button class="btn btn-primary btn-sm">Primary</button>
+                                <button class="btn btn-secondary btn-sm">Secondary</button>
+                                <button class="btn btn-success btn-sm">Success</button>
+                                <button class="btn btn-danger btn-sm">Danger</button>
+                                <button class="btn btn-warning btn-sm">Warning</button>
+                                <button class="btn btn-info btn-sm">Info</button>
+                                <span class="badge bg-primary">Badge</span>
+                                <span class="badge bg-secondary">Badge</span>
+                                <span class="badge bg-success">Badge</span>
+                                <div class="spinner-border spinner-border-sm text-info" role="status"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h4>Bootstrap Utilities:</h4>
+                            <div class="d-flex flex-wrap gap-2">
+                                <div class="p-2 bg-primary text-white rounded">Padding</div>
+                                <div class="m-2 bg-success text-white rounded">Margin</div>
+                                <div class="text-center bg-info text-white rounded p-2">Text Center</div>
+                                <div class="text-end bg-warning text-dark rounded p-2">Text End</div>
+                                <div class="shadow-sm bg-body rounded p-2">Shadow</div>
+                                <div class="border rounded p-2">Border</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Full Project Content -->
+                <div class="assignment-content" id="full-project-content">
+                    <div class="about-content">
+                        <h3>Full Project</h3>
+                        <p>This section contains the complete Full Stack Development assignment, integrating all the concepts from HTML, CSS, JavaScript, and Bootstrap into a cohesive project.</p>
+                        
+                        <h4 class="mt-4">Project Requirements:</h4>
+                        <ul>
+                            <li>Responsive design that works on all device sizes</li>
+                            <li>Clean, semantic HTML structure</li>
+                            <li>CSS with Flexbox/Grid for layout</li>
+                            <li>JavaScript for interactive elements</li>
+                            <li>Bootstrap components for UI elements</li>
+                            <li>Form validation</li>
+                            <li>API integration</li>
+                        </ul>
+                        
+                        <h4 class="mt-4">Project Screenshots:</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Project Screenshot 1" class="img-fluid rounded mb-3">
+                            </div>
+                            <div class="col-md-6">
+                                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1764&q=80" alt="Project Screenshot 2" class="img-fluid rounded mb-3">
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="btn btn-primary mt-3" onclick="showToast('File download would be implemented with a backend system.', 'info')"><i class="fas fa-download me-2"></i>Download Full Project</a>
+                    </div>
+                    
+                    <!-- Full Demo Section -->
+                    <div class="demo-section mt-5">
+                        <h3>Full Stack Development Demo</h3>
+                        <p>This comprehensive demonstration showcases how HTML, CSS, JavaScript, and Bootstrap work together to create modern web applications:</p>
+                        
+                        <!-- Technology Cards -->
+                        <div class="row mb-4">
+                            <div class="col-md-3 mb-3">
+                                <div class="card tech-card h-100" data-tech="html">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">🏗️ HTML</h5>
+                                        <p class="card-text">Structure & Content</p>
+                                        <small class="text-muted">Semantic markup</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card tech-card h-100" data-tech="css">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">🎨 CSS</h5>
+                                        <p class="card-text">Styling & Layout</p>
+                                        <small class="text-muted">Responsive design</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card tech-card h-100" data-tech="javascript">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">⚡ JavaScript</h5>
+                                        <p class="card-text">Interactivity & Logic</p>
+                                        <small class="text-muted">Dynamic behavior</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card tech-card h-100" data-tech="bootstrap">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">🚀 Bootstrap</h5>
+                                        <p class="card-text">Framework & Components</p>
+                                        <small class="text-muted">Rapid development</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Dark Mode Toggle -->
+                        <div class="mb-4">
+                            <h4>Theme Switching (JavaScript + CSS)</h4>
+                            <button class="btn btn-outline-secondary" id="demoDarkModeToggle">
+                                🌙 Toggle Dark Mode
+                            </button>
+                            <p class="mt-2 text-muted">This demonstrates JavaScript interacting with CSS custom properties.</p>
+                        </div>
+                        
+                        <!-- Interactive Demonstrations -->
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <h4>CSS Layout Demo</h4>
+                                    <p>Interactive demonstration of CSS Grid and Flexbox layouts:</p>
+                                    <div class="grid-demo" id="fullLayoutDemo">
+                                        <div class="highlight">Grid Item 1</div>
+                                        <div class="highlight">Grid Item 2</div>
+                                        <div class="highlight">Grid Item 3</div>
+                                        <div class="highlight">Grid Item 4</div>
+                                    </div>
+                                    <button class="btn btn-primary btn-sm mt-2" id="toggleFullLayout">Toggle to Flexbox</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <h4>JavaScript Form Validation</h4>
+                                    <form id="fullDemoForm">
+                                        <div class="mb-3">
+                                            <input type="email" class="form-control" id="fullEmailInput" placeholder="Enter email">
+                                            <div class="validation-message text-danger" id="fullEmailError">Please enter a valid email</div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <input type="password" class="form-control" id="fullPasswordInput" placeholder="Password (min 6 chars)">
+                                            <div class="validation-message text-danger" id="fullPasswordError">Password must be at least 6 characters</div>
+                                        </div>
+                                        <button type="submit" class="btn btn-success">Validate Form</button>
+                                    </form>
+                                    <div class="loading-spinner" id="fullLoadingSpinner"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Summary -->
+                        <div class="mt-4 bg-light p-4 rounded">
+                            <h4>Portfolio Evidence Summary</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>What This Demo Demonstrates:</h5>
+                                    <ul>
+                                        <li>✅ Complete full-stack understanding with practical examples</li>
+                                        <li>✅ Semantic HTML5 with accessibility features</li>
+                                        <li>✅ Advanced CSS with Grid, Flexbox, animations, and responsive design</li>
+                                        <li>✅ Bootstrap framework implementation with custom styling</li>
+                                        <li>✅ Interactive JavaScript with DOM manipulation and validation</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Technical Skills Evidenced:</h5>
+                                    <ul>
+                                        <li>🎯 Modern web development best practices</li>
+                                        <li>🎯 Cross-browser compatibility and responsive design</li>
+                                        <li>🎯 Performance optimization techniques</li>
+                                        <li>🎯 User experience and interface design</li>
+                                        <li>🎯 Code organization and maintainability</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page-content">
+        <section style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">Dashboard</h2>
+                
+                <div class="row">
+                    <!-- Stats Overview -->
+                    <div class="col-md-3">
+                        <div class="dashboard-card text-center">
+                            <i class="fas fa-project-diagram fa-2x text-primary mb-3"></i>
+                            <h3 class="stat-number">12</h3>
+                            <p>Projects Completed</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-card text-center">
+                            <i class="fas fa-code fa-2x text-primary mb-3"></i>
+                            <h3 class="stat-number">8</h3>
+                            <p>Technologies</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-card text-center">
+                            <i class="fas fa-certificate fa-2x text-primary mb-3"></i>
+                            <h3 class="stat-number">5</h3>
+                            <p>Certifications</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-card text-center">
+                            <i class="fas fa-clock fa-2x text-primary mb-3"></i>
+                            <h3 class="stat-number">2+</h3>
+                            <p>Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Progress -->
+                <div class="row mt-5">
+                    <div class="col-md-6">
+                        <div class="about-content">
+                            <h3>Technical Skills</h3>
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>HTML/CSS</span>
+                                    <span>95%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>JavaScript</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Bootstrap</span>
+                                    <span>92%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 92%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Python</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mt-4 mt-md-0">
+                        <div class="about-content">
+                            <h3>Professional Skills</h3>
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Problem Solving</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Team Collaboration</span>
+                                    <span>88%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 88%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Project Management</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Communication</span>
+                                    <span>87%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 87%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="about-content">
+                            <h3>Recent Activity</h3>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <h5>Completed Full Stack Development Assignment</h5>
+                                    <p class="text-muted">Today</p>
+                                    <p>Finished the comprehensive web development assignment covering HTML, CSS, JavaScript, and Bootstrap.</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h5>Updated Portfolio Website</h5>
+                                    <p class="text-muted">2 days ago</p>
+                                    <p>Added new projects and improved the overall design and responsiveness of the portfolio.</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h5>Completed Speech Recognition Project</h5>
+                                    <p class="text-muted">1 week ago</p>
+                                    <p>Finished developing a Python-based voice-controlled assistant with various features.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page-content">
+        <section style="padding-top: 120px;">
+            <div class="container">
+                <h2 class="section-title">Contact Me</h2>
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="contact-form">
+                            <h3>Send a Message</h3>
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control" placeholder="Your Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="email" class="form-control" placeholder="Your Email" required>
+                                    </div>
+                                </div>
+                                <input type="text" class="form-control" placeholder="Subject">
+                                <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                                <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mt-5 mt-lg-0">
+                        <div class="about-content">
+                            <h3>Contact Information</h3>
+                            <p><i class="fas fa-map-marker-alt me-2"></i> Bharatpur-10, Chitwan, Nepal</p>
+                            <p><i class="fas fa-envelope me-2"></i> krishukandel47@gmail.com</p>
+                            <p><i class="fas fa-phone me-2"></i> +977 9845064970</p>
+                            
+                            <div class="social-links">
+                                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <a href="#" class="btn btn-outline-primary w-100" onclick="showToast('CV download would be implemented with a backend system.', 'info')">
+                                    <i class="fas fa-download me-2"></i>Download CV
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 Krishu Kandel. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="footer-links">
+                        <a href="#" data-page="home">Home</a>
+                        <a href="#" data-page="about">About</a>
+                        <a href="#" data-page="portfolio">Portfolio</a>
+                        <a href="#" data-page="contact">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal fade" id="authModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-auth="login">Login</div>
+                    <div class="auth-tab" data-auth="register">Register</div>
+                </div>
+                <div class="auth-form">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" class="form-control" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                    <form id="registerForm" style="display: none;">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" class="form-control" placeholder="Password" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" class="form-control" placeholder="Confirm Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Toast notification system
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'} me-2"></i>
+                <span>${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Remove toast after 5 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    toastContainer.removeChild(toast);
+                }, 300);
+            }, 5000);
+        }
+
+        // Welcome Message
+        document.getElementById('enterSite').addEventListener('click', function() {
+            document.getElementById('welcomeMessage').classList.add('hidden');
+            setTimeout(function() {
+                document.getElementById('welcomeMessage').style.display = 'none';
+            }, 500);
+        });
+
+        // NEW FUNCTION: Direct assignment loading functionality
+        function navigateToAssignment(tabId) {
+            // Navigate to assignment page first
+            document.querySelectorAll('.page-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById('assignment-page').classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(navLink => {
+                navLink.classList.remove('active');
+            });
+            document.querySelector('[data-page="assignment"]').classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // If a specific tab is requested, activate it after a small delay
+            if (tabId) {
+                setTimeout(() => {
+                    const tabElement = document.querySelector(`.assignment-tab[data-tab="${tabId}"]`);
+                    if (tabElement) {
+                        // Remove active class from all tabs
+                        document.querySelectorAll('.assignment-tab').forEach(tab => {
+                            tab.classList.remove('active');
+                            tab.classList.remove('highlight');
+                        });
+                        
+                        // Add active class to requested tab
+                        tabElement.classList.add('active');
+                        tabElement.classList.add('highlight');
+                        
+                        // Show the corresponding content
+                        document.querySelectorAll('.assignment-content').forEach(content => {
+                            content.classList.remove('active');
+                        });
+                        document.getElementById(`${tabId}-content`).classList.add('active');
+                        
+                        // Remove highlight after 3 seconds
+                        setTimeout(() => {
+                            tabElement.classList.remove('highlight');
+                        }, 3000);
+                    }
+                }, 100);
+            }
+        }
+        
+        // Page Navigation
+        document.querySelectorAll('.nav-link, .footer-links a, [data-page]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Check if this is a direct assignment link
+                const assignmentTab = this.getAttribute('data-assignment-tab');
+                
+                if (assignmentTab) {
+                    e.preventDefault();
+                    navigateToAssignment(assignmentTab);
+                    return;
+                }
+                
+                // Original navigation code
+                e.preventDefault();
+                const page = this.getAttribute('data-page');
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Show selected page
+                document.querySelectorAll('.page-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(`${page}-page`).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // Portfolio Filtering
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active filter button
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Filter portfolio items
+                document.querySelectorAll('.portfolio-item').forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Assignment Tabs
+        document.querySelectorAll('.assignment-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Update active tab
+                document.querySelectorAll('.assignment-tab').forEach(t => {
+                    t.classList.remove('active');
+                    t.classList.remove('highlight');
+                });
+                this.classList.add('active');
+                
+                // Show selected content
+                document.querySelectorAll('.assignment-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(`${tabId}-content`).classList.add('active');
+            });
+        });
+
+        // Auth Tabs
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const authType = this.getAttribute('data-auth');
+                
+                // Update active auth tab
+                document.querySelectorAll('.auth-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Show selected form
+                if (authType === 'login') {
+                    document.getElementById('loginForm').style.display = 'block';
+                    document.getElementById('registerForm').style.display = 'none';
+                } else {
+                    document.getElementById('loginForm').style.display = 'none';
+                    document.getElementById('registerForm').style.display = 'block';
+                }
+            });
+        });
+
+        // Form Submissions
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Thank you for your message! I will get back to you soon.', 'success');
+            this.reset();
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Login functionality would be implemented with a backend system.', 'info');
+            document.getElementById('authModal').querySelector('.btn-close').click();
+            this.reset();
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Registration functionality would be implemented with a backend system.', 'info');
+            document.getElementById('authModal').querySelector('.btn-close').click();
+            this.reset();
+        });
+
+        // JavaScript for Web Development Demo Interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // CSS Layout Toggle
+            const toggleCssLayout = document.getElementById('toggleCssLayout');
+            const cssLayoutDemo = document.getElementById('cssLayoutDemo');
+            
+            if (toggleCssLayout && cssLayoutDemo) {
+                toggleCssLayout.addEventListener('click', function() {
+                    if (cssLayoutDemo.style.display === 'flex') {
+                        cssLayoutDemo.style.display = 'grid';
+                        this.textContent = 'Toggle to Flexbox';
+                    } else {
+                        cssLayoutDemo.style.display = 'flex';
+                        this.textContent = 'Toggle to Grid';
+                    }
+                });
+            }
+
+            // CSS Animation Demo
+            const cssDemo = document.getElementById('cssDemo');
+            const animatedBox = document.getElementById('animatedBox');
+            
+            if (cssDemo && animatedBox) {
+                cssDemo.addEventListener('click', function() {
+                    animatedBox.style.width = animatedBox.style.width === '300px' ? '100px' : '300px';
+                    animatedBox.style.backgroundColor = animatedBox.style.backgroundColor === 'rgb(134, 239, 172)' ? '#0d6efd' : '#86efac';
+                });
+            }
+
+            // JavaScript Form Validation
+            const jsDemoForm = document.getElementById('jsDemoForm');
+            
+            if (jsDemoForm) {
+                jsDemoForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const emailInput = document.getElementById('jsEmailInput');
+                    const passwordInput = document.getElementById('jsPasswordInput');
+                    const emailError = document.getElementById('jsEmailError');
+                    const passwordError = document.getElementById('jsPasswordError');
+                    const loadingSpinner = document.getElementById('jsLoadingSpinner');
+                    
+                    let isValid = true;
+                    
+                    // Reset error states
+                    emailInput.classList.remove('error', 'success');
+                    passwordInput.classList.remove('error', 'success');
+                    
+                    // Email validation
+                    if (!emailInput.value || !emailInput.value.includes('@')) {
+                        emailError.style.display = 'block';
+                        emailInput.classList.add('error');
+                        isValid = false;
+                    } else {
+                        emailError.style.display = 'none';
+                        emailInput.classList.add('success');
+                    }
+                    
+                    // Password validation
+                    if (!passwordInput.value || passwordInput.value.length < 6) {
+                        passwordError.style.display = 'block';
+                        passwordInput.classList.add('error');
+                        isValid = false;
+                    } else {
+                        passwordError.style.display = 'none';
+                        passwordInput.classList.add('success');
+                    }
+                    
+                    if (isValid) {
+                        loadingSpinner.style.display = 'block';
+                        
+                        // Simulate form submission
+                        setTimeout(function() {
+                            loadingSpinner.style.display = 'none';
+                            showToast('Form submitted successfully!', 'success');
+                            jsDemoForm.reset();
+                            
+                            // Reset validation states
+                            emailInput.classList.remove('success');
+                            passwordInput.classList.remove('success');
+                        }, 1500);
+                    } else {
+                        showToast('Please fix the errors in the form.', 'error');
+                    }
+                });
+            }
+
+            // JavaScript Demo
+            const jsDemo = document.getElementById('jsDemo');
+            const jsDemoOutput = document.getElementById('jsDemoOutput');
+            
+            if (jsDemo && jsDemoOutput) {
+                jsDemo.addEventListener('click', function() {
+                    const messages = [
+                        "JavaScript is powerful!",
+                        "You can create dynamic websites with JS.",
+                        "Event handling makes web pages interactive.",
+                        "DOM manipulation is a key JS feature."
+                    ];
+                    
+                    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                    jsDemoOutput.textContent = randomMessage;
+                });
+            }
+
+            // Live Typing Demo
+            const jsTextInput = document.getElementById('jsTextInput');
+            const jsLiveOutput = document.getElementById('jsLiveOutput');
+            
+            if (jsTextInput && jsLiveOutput) {
+                jsTextInput.addEventListener('input', function() {
+                    jsLiveOutput.textContent = this.value;
+                });
+            }
+
+            // Full Layout Toggle
+            const toggleFullLayout = document.getElementById('toggleFullLayout');
+            const fullLayoutDemo = document.getElementById('fullLayoutDemo');
+            
+            if (toggleFullLayout && fullLayoutDemo) {
+                toggleFullLayout.addEventListener('click', function() {
+                    if (fullLayoutDemo.style.display === 'flex') {
+                        fullLayoutDemo.style.display = 'grid';
+                        this.textContent = 'Toggle to Flexbox';
+                    } else {
+                        fullLayoutDemo.style.display = 'flex';
+                        this.textContent = 'Toggle to Grid';
+                    }
+                });
+            }
+
+            // Full Form Validation
+            const fullDemoForm = document.getElementById('fullDemoForm');
+            
+            if (fullDemoForm) {
+                fullDemoForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const emailInput = document.getElementById('fullEmailInput');
+                    const passwordInput = document.getElementById('fullPasswordInput');
+                    const emailError = document.getElementById('fullEmailError');
+                    const passwordError = document.getElementById('fullPasswordError');
+                    const loadingSpinner = document.getElementById('fullLoadingSpinner');
+                    
+                    let isValid = true;
+                    
+                    // Reset error states
+                    emailInput.classList.remove('error', 'success');
+                    passwordInput.classList.remove('error', 'success');
+                    
+                    // Email validation
+                    if (!emailInput.value || !emailInput.value.includes('@')) {
+                        emailError.style.display = 'block';
+                        emailInput.classList.add('error');
+                        isValid = false;
+                    } else {
+                        emailError.style.display = 'none';
+                        emailInput.classList.add('success');
+                    }
+                    
+                    // Password validation
+                    if (!passwordInput.value || passwordInput.value.length < 6) {
+                        passwordError.style.display = 'block';
+                        passwordInput.classList.add('error');
+                        isValid = false;
+                    } else {
+                        passwordError.style.display = 'none';
+                        passwordInput.classList.add('success');
+                    }
+                    
+                    if (isValid) {
+                        loadingSpinner.style.display = 'block';
+                        
+                        // Simulate form submission
+                        setTimeout(function() {
+                            loadingSpinner.style.display = 'none';
+                            showToast('Form submitted successfully!', 'success');
+                            fullDemoForm.reset();
+                            
+                            // Reset validation states
+                            emailInput.classList.remove('success');
+                            passwordInput.classList.remove('success');
+                        }, 1500);
+                    } else {
+                        showToast('Please fix the errors in the form.', 'error');
+                    }
+                });
+            }
+
+            // Dark Mode Toggle
+            const demoDarkModeToggle = document.getElementById('demoDarkModeToggle');
+            
+            if (demoDarkModeToggle) {
+                demoDarkModeToggle.addEventListener('click', function() {
+                    document.body.classList.toggle('dark-mode');
+                    
+                    if (document.body.classList.contains('dark-mode')) {
+                        this.innerHTML = '☀️ Toggle Light Mode';
+                        showToast('Dark mode enabled', 'info');
+                    } else {
+                        this.innerHTML = '🌙 Toggle Dark Mode';
+                        showToast('Light mode enabled', 'info');
+                    }
+                });
+            }
+
+            // Tech Card Hover Effects
+            document.querySelectorAll('.tech-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '';
+                });
+            });
+
+            // Handle image loading errors
+            document.querySelectorAll('img').forEach(img => {
+                img.addEventListener('error', function() {
+                    this.src = 'https://placehold.co/600x400/2d333b/ffffff?text=Image+Not+Found';
+                    this.alt = 'Placeholder image';
+                });
+            });
+        });
+
+        // Error handling for the entire page
+        window.addEventListener('error', function(e) {
+            console.error('Error occurred:', e.error);
+            showToast('An error occurred. Please check the console for details.', 'error');
+        });
+
+        // Handle promise rejections
+        window.addEventListener('unhandledrejection', function(e) {
+            console.error('Unhandled promise rejection:', e.reason);
+            showToast('An error occurred. Please check the console for details.', 'error');
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
